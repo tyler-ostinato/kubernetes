@@ -143,7 +143,7 @@ deploy-apps:
     #!/usr/bin/env bash
     set -euo pipefail
     echo "=> Creating namespaces..."
-    for app in nordlynx caddy flaresolverr prowlarr radarr sonarr qbittorrent nellis_auction_monitor jellyfin config-backup home-assistant; do
+    for app in nordlynx caddy flaresolverr prowlarr radarr sonarr bazarr qbittorrent nellis_auction_monitor jellyfin config-backup home-assistant; do
         kubectl apply -f "${HOME}/development/$app/k8s/namespace.yaml" --context "kind-{{cluster}}"
     done
     echo ""
@@ -154,7 +154,7 @@ deploy-apps:
         (cd "${HOME}/development/$app" && just secret && just deploy)
         echo ""
     done
-    for app in flaresolverr prowlarr radarr sonarr qbittorrent jellyfin; do
+    for app in flaresolverr prowlarr radarr sonarr bazarr qbittorrent jellyfin; do
         echo "=> [$app] deploying..."
         (cd "${HOME}/development/$app" && just deploy)
         echo ""
